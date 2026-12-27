@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/SteamClientHomebrew/Millennium/main/src/sys/plugin-schema.json",
+  "name": "backloggd-for-millennium",
+  "common_name": "Backloggd for Steam",
+  "description": "Displays Backloggd play times on game pages",
+  "version": "1.0.0",
+  "backendType": "lua"
+}
