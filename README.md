@@ -2,13 +2,13 @@
 
 A [Millennium](https://steambrew.app/) plugin that shows [Backloggd](https://backloggd.com/) play times on game pages in Steam.
 
-![Carto's library page in Steam, with 6h to finish, 5h average and 6h to master in the corner of the header](docs/img/library.png)
+![Elden Ring's library page in Steam, with 95h to finish, 150h average and 124h to master in the corner of the header](docs/img/library.png)
 
 Open a game in your library or on the store and the box fills in with three numbers from Backloggd: time to finish, average, and time to master. A `--` means Backloggd has no time for that one.
 
 "View Details" opens the game on Backloggd. If the plugin can't find a game with the same title, the link searches Backloggd for it instead. When several games share a name, it goes by the release year, so Hades gives you the 2020 game and not the 1995 one.
 
-![Pizza Tower's store page in Steam, with the Backloggd times in a small box at the top right](docs/img/store.png)
+![Elden Ring's store page in Steam, with the Backloggd times in a small box at the top right](docs/img/store.png)
 
 ## Install
 
