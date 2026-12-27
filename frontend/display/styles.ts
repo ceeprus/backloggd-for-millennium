@@ -32,11 +32,12 @@ const HLTB_STYLES = `
 .hltb-gametime {
   font-size: 16px;
   font-weight: bold;
+  font-variant-numeric: tabular-nums;
 }
 
 .hltb-label {
   text-transform: uppercase;
-  font-size: 10px;
+  font-size: 12px;
   opacity: 0.7;
 }
 
@@ -44,15 +45,24 @@ const HLTB_STYLES = `
   background: transparent;
   border: none;
   color: #1a9fff;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
   text-transform: uppercase;
   cursor: pointer;
+  min-height: 24px;
   padding: 5px 10px;
 }
 
 .hltb-details-btn:hover {
   color: #ffffff;
+}
+
+.hltb-details-btn:active {
+  opacity: 0.7;
+}
+
+.hltb-details-btn:focus-visible {
+  outline: 2px solid #1a9fff;
 }
 `;
 

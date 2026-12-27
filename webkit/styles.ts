@@ -7,8 +7,8 @@ const STORE_STYLES = `
 }
 
 #hltb-store-data .hltb-store-title {
-  color: #556772;
-  font-size: 10px;
+  color: #8f98a0;
+  font-size: 12px;
   font-weight: bold;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -37,14 +37,25 @@ const STORE_STYLES = `
 
 #hltb-store-data .hltb-store-link {
   display: block;
-  margin-top: 8px;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 4px 0;
   color: #67c1f5;
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 16px;
   text-decoration: none;
 }
 
 #hltb-store-data .hltb-store-link:hover {
   color: #ffffff;
+}
+
+#hltb-store-data .hltb-store-link:active {
+  opacity: 0.7;
+}
+
+#hltb-store-data .hltb-store-link:focus-visible {
+  outline: 2px solid #67c1f5;
 }
 
 #hltb-store-data .hltb-store-loading {
@@ -113,12 +124,16 @@ const STORE_STYLES = `
   color: var(--hltb-store-card-muted, #b7c9d9);
   font-family: inherit;
   font-weight: 600;
-  font-size: 10px;
-  line-height: 12px;
+  font-size: 12px;
+  line-height: 14px;
   text-transform: uppercase;
   letter-spacing: .7px;
   text-decoration: none;
 }
+
+/* Taller click area without a taller card */
+#hltb-store-data[data-hltb-header] .hltb-store-title a { position: relative; }
+#hltb-store-data[data-hltb-header] .hltb-store-title a::after { content: ''; position: absolute; inset: -6px 0 -4px; }
 
 #hltb-store-data[data-hltb-header] .hltb-store-title a:hover { color: var(--hltb-store-card-fg, white); }
 
@@ -135,8 +150,8 @@ const STORE_STYLES = `
   align-items: flex-start;
   white-space: nowrap;
   color: var(--hltb-store-card-muted, #b0bdc7);
-  font-size: 10px;
-  line-height: 13px;
+  font-size: 12px;
+  line-height: 14px;
   gap: 0;
 }
 

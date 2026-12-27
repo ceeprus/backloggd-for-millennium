@@ -26,7 +26,7 @@ const STORE_POSITION_OPTIONS = [
 ];
 
 const sectionHeaderStyle = { fontSize: '16px', fontWeight: 'bold' as const, textTransform: 'uppercase' as const, letterSpacing: '1px' };
-const sectionDescStyle = { fontSize: '11px', color: '#8f98a0', padding: '4px 0 8px', borderBottom: '1px solid rgba(255,255,255,0.1)' };
+const sectionDescStyle = { fontSize: '12px', color: '#8f98a0', padding: '4px 0 8px', borderBottom: '1px solid rgba(255,255,255,0.1)' };
 
 function reloadOpenStoreGame(): void {
   const { MainWindowBrowserManager: browser } = window as Window & {
@@ -183,50 +183,56 @@ const SettingsContent = () => {
       <div style={sectionDescStyle}>Changes apply immediately</div>
       <Field label="Show in Library" bottomSeparator="standard">
         <input
+          aria-label="Show in Library"
           type="checkbox"
           checked={showInLibrary}
           onChange={(e) => onShowInLibraryChange(e.target.checked)}
-          style={{ width: '20px', height: '20px' }}
+          style={{ width: '24px', height: '24px', colorScheme: 'dark' }}
         />
       </Field>
       <Field label="Horizontal Offset (px)" description="Distance from edge, negative values OK" bottomSeparator="standard">
         <input
+          aria-label="Horizontal Offset (px)"
           type="number"
           value={horizontalOffset}
           onChange={onHorizontalOffsetChange}
-          style={{ width: '60px', padding: '4px 8px' }}
+          style={{ width: '60px', padding: '4px 8px', colorScheme: 'dark' }}
         />
       </Field>
       <Field label="Vertical Offset (px)" description="Distance from edge, negative values OK" bottomSeparator="standard">
         <input
+          aria-label="Vertical Offset (px)"
           type="number"
           value={verticalOffset}
           onChange={onVerticalOffsetChange}
-          style={{ width: '60px', padding: '4px 8px' }}
+          style={{ width: '60px', padding: '4px 8px', colorScheme: 'dark' }}
         />
       </Field>
       <Field label="Align to Right" bottomSeparator="standard">
         <input
+          aria-label="Align to Right"
           type="checkbox"
           checked={alignRight}
           onChange={(e) => onAlignRightChange(e.target.checked)}
-          style={{ width: '20px', height: '20px' }}
+          style={{ width: '24px', height: '24px', colorScheme: 'dark' }}
         />
       </Field>
       <Field label="Align to Bottom" bottomSeparator="standard">
         <input
+          aria-label="Align to Bottom"
           type="checkbox"
           checked={alignBottom}
           onChange={(e) => onAlignBottomChange(e.target.checked)}
-          style={{ width: '20px', height: '20px' }}
+          style={{ width: '24px', height: '24px', colorScheme: 'dark' }}
         />
       </Field>
       <Field label="Show View Details Link" bottomSeparator="standard">
         <input
+          aria-label="Show View Details Link in Library"
           type="checkbox"
           checked={showViewDetails}
           onChange={(e) => onShowViewDetailsChange(e.target.checked)}
-          style={{ width: '20px', height: '20px' }}
+          style={{ width: '24px', height: '24px', colorScheme: 'dark' }}
         />
       </Field>
 
@@ -235,17 +241,19 @@ const SettingsContent = () => {
       <div style={sectionDescStyle}>Changing position reloads the open Store game page. Other changes apply on the next page load.</div>
       <Field label="Show in Store" bottomSeparator="standard">
         <input
+          aria-label="Show in Store"
           type="checkbox"
           checked={showInStore}
           onChange={(e) => onShowInStoreChange(e.target.checked)}
-          style={{ width: '20px', height: '20px' }}
+          style={{ width: '24px', height: '24px', colorScheme: 'dark' }}
         />
       </Field>
       <Field label="Position" bottomSeparator="standard">
         <select
+          aria-label="Position"
           value={storePosition}
           onChange={onStorePositionChange}
-          style={{ padding: '4px 8px' }}
+          style={{ padding: '4px 8px', colorScheme: 'dark' }}
         >
           {STORE_POSITION_OPTIONS.map(opt => (
             <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -254,10 +262,11 @@ const SettingsContent = () => {
       </Field>
       <Field label="Show View Details Link" bottomSeparator="standard">
         <input
+          aria-label="Show View Details Link in Store"
           type="checkbox"
           checked={showStoreViewDetails}
           onChange={(e) => onShowStoreViewDetailsChange(e.target.checked)}
-          style={{ width: '20px', height: '20px' }}
+          style={{ width: '24px', height: '24px', colorScheme: 'dark' }}
         />
       </Field>
 
@@ -269,7 +278,7 @@ const SettingsContent = () => {
       <Field label="Clear Cache" bottomSeparator="standard">
         <DialogButton onClick={onClearCache} style={{ padding: '4px 12px' }}>Clear</DialogButton>
       </Field>
-      {message && <div style={{ fontSize: '12px', color: '#8f98a0', padding: '8px 0' }}>{message.split('\n').map((line, i) => (
+      {message && <div role="status" style={{ fontSize: '12px', color: '#8f98a0', padding: '8px 0' }}>{message.split('\n').map((line, i) => (
         <div key={i}>{line}</div>
       ))}</div>}
     </>
