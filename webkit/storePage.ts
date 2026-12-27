@@ -49,10 +49,10 @@ function displayData(
   let linkHtml = '';
   if (showViewDetails) {
     const href = data.game_id
-      ? `https://backloggd.com/games/${data.game_id}/`
-      : `https://backloggd.com/search/games/${encodeURIComponent(data.searched_name)}/`;
+      ? `steam://openurl_external/https://backloggd.com/games/${data.game_id}/`
+      : `steam://openurl_external/https://backloggd.com/search/games/${encodeURIComponent(data.searched_name)}/`;
     const label = compact ? 'Backloggd ↗' : data.game_id ? 'View Details' : 'Search Backloggd';
-    linkHtml = `<a class="hltb-store-link" href="${href}" target="_blank">${label}</a>`;
+    linkHtml = `<a class="hltb-store-link" href="${href}">${label}</a>`;
   }
 
   container.innerHTML = `

@@ -41,10 +41,15 @@ local function fetch_fresh(app_id, fallback_name)
     name = utils.sanitize_game_name(name)
     year = tonumber(name:match("%((%d%d%d%d)%)$")) or year -- "Resident Evil 4 (2005)"
 
-    local slug, err = backloggd.find(name, year)
-    if slug == false then
-        local simple = utils.simplify_game_name(name)
-        if simple ~= name then slug, err = backloggd.find(simple, year) end
+    -- The library name can be shorter than the store name ("Wagotabi")
+    local slug, err
+    local tried = {}
+    for _, candidate in ipairs({ name, utils.simplify_game_name(name), utils.sanitize_game_name(fallback_name or name) }) do
+        if candidate ~= "" and not tried[candidate] then
+            tried[candidate] = true
+            slug, err = backloggd.find(candidate, year)
+            if slug ~= false then break end
+        end
     end
     if slug == nil then return nil, err end
     if not slug then return { searched_name = name } end
